@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pix Seguro - Protótipo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="phone">
+    <div id="toast" class="toast" hidden></div>
+
+    <section class="demo">
+      <h2>Demonstração</h2>
+      <p>Teste os cenários com um clique:</p>
+      <div class="demo-buttons">
+        <button id="scenario-normal" class="secondary">Uso normal</button>
+        <button id="scenario-scam" class="danger">Padrão de golpe</button>
+        <button id="scenario-reset" class="secondary">Reiniciar</button>
+      </div>
+    </section>
+
+    <header>
+      <p class="bank">🛡️ Banco Aurora</p>
+      <h1>Olá, cliente</h1>
+      <p class="balance-label">Saldo disponível</p>
+      <p class="balance" id="balance">R$ 3.500,00</p>
+    </header>
+
+    <section class="pix-form">
+      <h2>Enviar Pix</h2>
+      <label>
+        Chave Pix do destinatário
+        <input id="recipient" type="text" placeholder="ex: maria@email.com">
+      </label>
+      <label>
+        Valor (R$)
+        <input id="amount" type="number" min="0" step="0.01" placeholder="0,00">
+      </label>
+      <button id="send-btn">Enviar Pix</button>
+    </section>
+
+    <section class="history">
+      <h2>Histórico</h2>
+      <ul id="history-list">
+        <li class="empty">Nenhuma transação ainda.</li>
+      </ul>
+    </section>
+
+    <section class="risk">
+      <h2>Motor de risco</h2>
+      <p id="risk-score">Preencha o Pix para analisar.</p>
+      <div class="risk-bar-bg">
+        <div id="risk-bar" class="risk-bar"></div>
+      </div>
+      <ul id="risk-reasons"></ul>
+    </section>
+  </main>
+
+  <div id="alert-modal" class="modal" hidden>
+    <div class="modal-card">
+      <h2>Pausa de segurança</h2>
+      <p>
+        Detectamos um padrão incomum de transferências.
+        Alguém está te pressionando em uma chamada ou acessando
+        seu computador agora?
+      </p>
+      <button id="pressure-btn" class="danger">
+        Sim, estou sendo pressionado
+      </button>
+      <button id="safe-btn" class="secondary">
+        Não, estou seguro
+      </button>
+      <div id="pin-area" hidden>
+        <label>
+          Digite sua senha de 4 dígitos
+          <input id="pin" type="password" maxlength="4" inputmode="numeric">
+        </label>
+        <button id="confirm-pin-btn">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
